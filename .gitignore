@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+lanes/
+store/
+vendor/
+archive/
+.velokit-promote.lock
+.nt01-promote.lock
+.DS_Store

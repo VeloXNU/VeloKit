@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "baseline_id": "desktop-common",
+  "revision": 33,
+  "updated_at": "2026-12-06T16:56:12+08:00",
+  "description": "Public A-line desktop & peripheral baseline (origin 0x6bac0adc: kernel e2fc17fa + 6G desktop ADT + SpringBoard/backboardd/display open)",
+  "layers": {
+    "firmware": "manifest:firmware/qcom-memsetup-066f4ab",
+    "kernel": "manifest:kernel/fix-smc-ufs-p1-44d9978",
+    "adt": "manifest:adt/qcom-memsetup-adt-highonly-d17b45c"
+  },
+  "capabilities": {
+    "uefi_reads_unixnu_toml": true,
+    "uefi_high_mem_dxe": true,
+    "xnu_console_on_screen": false,
+    "gmu_oas_bits": 32,
+    "boot_args_compressed": true,
+    "xnu_window_mib": 6144,
+    "wdt_bark_ms": 30000,
+    "wdt_bite_ms": 45000
+  },
+  "boot_args": {
+    "debug": "0x14e",
+    "uefi-watchdog": "1",
+    "autoreset": "180",
+    "pmgr": "2",
+    "allow-root-hash-mismatch": "1",
+    "use_contiguous_hint": "0",
+    "kt_fixed_zones": "120",
+    "-no_slto_panic": true,
+    "smp": "1",
+    "vsync": "144",
+    "offline-legacy-unit-scale": "2",
+    "gpu-addon": "1",
+    "armcpu-spi-ipi": "1",
+    "armcpu-self-ipi": "1",
+    "timebase-hz": "24000000",
+    "native-source-storage": "1",
+    "native-ufs-root": "1",
+    "storage-probe": "1",
+    "vc-text": "0",
+    "qcom-usb-debug": "1",
+    "qcom-usb-ctl": "1",
+    "-enable_kprintf_spam": true,
+    "data-persist": "2",
+    "sheng-video": "0",
+    "offline-mobile-graphics-load": "1",
+    "offline-legacy-register": "1",
+    "offline-legacy-phase": "4",
+    "offline-legacy-gop": "1",
+    "offline-legacy-pm": "1",
+    "offline-legacy-validate": "1",
+    "offline-legacy-transfer": "1",
+    "offline-legacy-retire": "1",
+    "io": "0x8",
+    "armcpu-edge": "1",
+    "nt01-gmu-start": "1",
+    "vsync-fixed": "1",
+    "fb-gpu": "1",
+    "offline-key-events": "1",
+    "aks": "1",
+    "aks-sls": "3",
+    "kern.maxvnodes": "65536",
+    "native-ufs-spin-us": "150",
+    "no-lc": "1",
+    "lite": "1",
+    "fb-bgra": "1",
+    "offline-mobile-graphics-client": "1",
+    "wallpaper-freeze": "1",
+    "native-ufs-wait": "1",
+    "battery": "1",
+    "adsp": "3",
+    "charge-auth": "0",
+    "log-power": "1",
+    "usb-sdp-ma": "900",
+    "nt01-gx-lvl": "12",
+    "cpufreq": "3",
+    "dpu-scanout": "2",
+    "nt01-gpu-llcc": "1",
+    "tum": "d",
+    "touch": "4",
+    "gpu-purge": "0",
+    "metal-flow": "6",
+    "nt01-wifi": "1",
+    "audio": "5",
+    "bluetooth": "1",
+    "buttons": "1",
+    "sensors": "1",
+    "nt01-live-touch": "1",
+    "nt01-jetsam-floor-mb": "96"
+  },
+  "verified_evidence": {
+    "run_tag": "0x6ba69e03",
+    "verdict": "PASS",
+    "markers": [
+      "A.backboardd_uiw1",
+      "A.bootargs_from_toml",
+      "A.display_route",
+      "A.early_bsd",
+      "A.gpu_gst1",
+      "A.gpu_hfi_table",
+      "A.gpu_tcm_loaded",
+      "A.guard_nt01",
+      "A.initrd_recorded",
+      "A.pid1_el0",
+      "A.pid1_release_ok",
+      "A.pid1_selected",
+      "A.pid1_svc",
+      "A.sde_observed",
+      "A.springboard_uiw1",
+      "A.uefi_handoff",
+      "A.ufs_mounted",
+      "A.ufs_probe",
+      "A.usb_log_captured"
+    ],
+    "plugbench_evidence_path": "artifacts/qvanise/0x6ba69e03/evidence.json",
+    "promoted_by_lane": "fix-smc-ufs-p1"
+  },
+  "release_manifests": {
+    "firmware": {
+      "schema_version": 1,
+      "layer": "firmware",
+      "id": "qcom-memsetup-066f4ab",
+      "ref": "manifest:firmware/qcom-memsetup-066f4ab",
+      "created_at": "2026-12-06T08:26:03+08:00",
+      "source_commit": "066f4ab",
+      "builder": "ubuntu-clang20:qcom-memsetup",
+      "capabilities": {
+        "uefi_reads_unixnu_toml": true,
+        "uefi_high_mem_dxe": true
+      },
+      "blobs": {
+        "DarwinBoot.efi": {
+          "sha256": "df5945ad2d25a428ebb116a24dab117fdb689c5de48d7adfe2bce4be93c72778",
+          "size": 39936
+        },
+        "FVMAIN_COMPACT.Fv.map": {
+          "sha256": "7657ff51cdfb89b1498816e3f80220eeb4d815816d974432aa60cbc99b4354d0",
+          "size": 8143
+        },
+        "Nt01ProbeBds.efi": {
+          "sha256": "c28efc3710238da4cebb02fd922c35458b51d4cfb66d7a22757ad182e39fa189",
+          "size": 48128
+        },
+        "SILICIUM_UEFI.fd": {
+          "sha256": "07ba190557c8ffa41894df6dd5ca3a6db9a94338385fd5992332933e6d49c8da",
+          "size": 3145728
+        },
+        "baseline-inputs.json": {
+          "sha256": "df2e63b25b1d563a4b16cc9fcd4bbc8303cc6963ed063da897ebd66910555ae1",
+          "size": 280
+        }
+      },
+      "notes": ""
+    },
+    "kernel": {
+      "schema_version": 1,
+      "layer": "kernel",
+      "id": "fix-smc-ufs-p1-44d9978",
+      "ref": "manifest:kernel/fix-smc-ufs-p1-44d9978",
+      "created_at": "2026-12-06T15:27:44+08:00",
+      "source_commit": "44d9978919282e99fc86b04acafd8f28ea36f0b1",
+      "builder": "scripts/build-nt01-kernel.py --usb3 --wifi --stk-als",
+      "capabilities": {
+        "xnu_console_on_screen": false,
+        "gmu_oas_bits": 32,
+        "boot_args_compressed": true
+      },
+      "blobs": {
+        "kernel.macho": {
+          "sha256": "b540e5c6a0f00d8e8c81448bc96a2955170e7bda08ec571259032372aa226ba1",
+          "size": 96911360
+        },
+        "kernel.macho.gpuaddon": {
+          "sha256": "bb363dbdc466620332fb0a0c6366e28ae9216f82585a84ff464c8201e043ac86",
+          "size": 29762224
+        },
+        "kernel.macho.initrd": {
+          "sha256": "c4d901d4bf62a94d999f10d876b78cdbeec0297cced9c07fc879a17e682bbdb0",
+          "size": 1691952
+        },
+        "kernel.macho.trustcache": {
+          "sha256": "f6ece5b62dd8f8927c8644bbe65643411b2c2987fbad66f167d7f18890ac03df",
+          "size": 89940
+        },
+        "kernel.macho.vroot": {
+          "sha256": "e0787c6c86441714f090642594c97dee5b8bfb472278823bcde1cfa9a8a3b46b",
+          "size": 1152
+        }
+      },
+      "notes": "TD-P1-08 unified SCM/WAITQ/CPU0-pin + TD-P1-09 QcomUfs stage-11 breadcrumbs/IRQ fix",
+      "xnu_commit": "bf02aa683253f67066588294ce520a2e7a96caab"
+    },
+    "adt": {
+      "schema_version": 1,
+      "layer": "adt",
+      "id": "qcom-memsetup-adt-highonly-d17b45c",
+      "ref": "manifest:adt/qcom-memsetup-adt-highonly-d17b45c",
+      "created_at": "2026-12-06T11:44:20+08:00",
+      "source_commit": "d17b45cf75f17725350035bf15395c677e27746d",
+      "builder": "stage-qcom-memsetup-adt.py --policy high-only",
+      "capabilities": {
+        "xnu_window_bytes": 6442450944,
+        "xnu_window_mib": 6144,
+        "required_sidecars": [
+          "kernel.macho.gpuaddon",
+          "kernel.macho.initrd",
+          "kernel.macho.trustcache",
+          "kernel.macho.vroot"
+        ],
+        "required_all": [
+          "kernel.macho",
+          "kernel.macho.adt",
+          "kernel.macho.gpuaddon",
+          "kernel.macho.initrd",
+          "kernel.macho.trustcache",
+          "kernel.macho.vroot"
+        ],
+        "has_backbuffer": true,
+        "has_present_trace": true
+      },
+      "blobs": {
+        "kernel.macho.adt": {
+          "sha256": "b736dd4f62863b06705361013a5c4d2523c2460a6188a264ce2de2221d15575c",
+          "size": 34048
+        }
+      },
+      "notes": "64-slot darwinboot-memory-outside with high-only (>4G) policy avoiding <4G initrd/ADSP overlap (14,214 MiB / 13.88 GiB)"
+    }
+  },
+  "release_vendor_sha256": {
+    "vendor/capture-nt01-1.0.31/active.dtb": "2794816c34e011673aebea1b216a032b3f5ba300a11e21c8b4773370805f8828",
+    "vendor/capture-nt01-1.0.31/active.json": "1ef9db8069eea1333076d4afe25a7504fa63209110116ea670a1a44f3c033471",
+    "vendor/capture-nt01-1.0.31/boot-a-fastboot-control.img": "22799d7b788712c9f57ae3b25b1c9653624f8e663b2c2332888b0e53f6419c2a",
+    "vendor/capture-nt01-1.0.31/handoff-telemetry/after-cmdline.txt": "43dbba397b2f767772c2bbd94a6c49079ee49ee30711eac24ba79877cf9fbb1d",
+    "vendor/capture-nt01-1.0.31/handoff-telemetry/after-fdt-bootargs.txt": "274aa0e6f8a9c34010086e4821f8d4dca8beef9598aacbc685ed00f6feb90a99",
+    "vendor/capture-nt01-1.0.31/iomem.txt": "946718653dc433edf1357750648bd36dbaf419ee53506bd1c649a9f0475bd098",
+    "vendor/unixnu-core/scripts/unixnu/__init__.py": "c6ae444a32411f12494607894581cc27d6bfec49c2f5712fe47a26cece5d1007",
+    "vendor/unixnu-core/scripts/unixnu/boot_template.py": "d0462834b0b0919e0181c7c285c9cacad87975e599e7b7b289021fb62e054152",
+    "vendor/unixnu-core/scripts/unixnu/bootimg.py": "c664459aa7df45b4d4e6c6fdefd6ccf46d5ec922508f84c50ea93732bb212ec1",
+    "vendor/unixnu-core/scripts/unixnu/cli.py": "cd57249a931057f7b1cbb1b6cf4577fb2ab53c567f55fbb5c057033c06fb7564",
+    "vendor/unixnu-core/scripts/unixnu/components.py": "a0aa6d2a6e21735add0086089f93e242c1f3380feb00ab62d19b125a55dfd3fd",
+    "vendor/unixnu-core/scripts/unixnu/config.py": "d6fcb8f8c41bf75a37598c826b5900d9c81ffad52596831118f718e4b9593842",
+    "vendor/unixnu-core/scripts/unixnu/devicetree.py": "dd72d2e5dfa8183c9ea320a52017d424c1dee70b057972b1ad91225686c49606",
+    "vendor/unixnu-core/scripts/unixnu/feeds.py": "3ebe1714f73c6d66f7a1775c7ce7fdc64c1d4214d76349c423896ca5f86c2c66",
+    "vendor/unixnu-core/scripts/unixnu/firmware.py": "13be051c10e7fb40d8dafdbb2dcdc248662848709c97336a24989b9f48ddc84e",
+    "vendor/unixnu-core/scripts/unixnu/ipsw.py": "63b54fffb6446431df219d05af2adfcbc90d7a5f1b6b7031662777bfac8e16f5",
+    "vendor/unixnu-core/scripts/unixnu/kernel.py": "591ab8f97bacbc449f42f208fa2e1b26bd8f73e9568d525fc9e11417f00f7363",
+    "vendor/unixnu-core/scripts/unixnu/package.py": "397fa7e03f6d85fb2137adb7483ac49a7fc85fe0790ffc5b71b30110983e9eae",
+    "vendor/unixnu-core/scripts/unixnu/patches.py": "e6c768618a784c7e7ce36c710afcd83b4d35e8b19c252e830ac0085b0b55d6b2",
+    "vendor/unixnu-core/scripts/unixnu/payload.py": "b65dd72f88c18acb505c1a3ffc436cfd3bca7ee8cbf040a8880d0ac45713c4e0",
+    "vendor/unixnu-core/scripts/unixnu/pipeline.py": "443c6c9086df5c009080e88d19cc7636beb27ff77e95a0ee9cf5f2e10cc838c1",
+    "vendor/unixnu-core/scripts/unixnu/profiles.py": "89a04d5b18dcf4769737a1c9a723c25d884621032870d209b9cf85795ba0722a",
+    "vendor/unixnu-core/scripts/unixnu/ramdisk.py": "f18cff13c60bdee8ccdb55f92c0572c8fab4675be8ff3afb2761861ca11f0c3a",
+    "vendor/unixnu-core/scripts/unixnu/root_policies.py": "ca1ff84c601fa785f5752e1ef270ed49a819b12f1e0c1c0db75b1e2ec687514e",
+    "vendor/unixnu-core/scripts/unixnu/runtime.py": "91b62b1a3d8db9fcee2a21c2fe8048966a0324dff2783a56ce64ccec247b7534",
+    "vendor/unixnu-core/scripts/unixnu/test_boot_template.py": "244c2bea66b5c2c62eeea2b1cdcda3237ad26ac506ca5aa1c13468ee0409c7c9",
+    "vendor/unixnu-core/scripts/unixnu/test_ipsw.py": "8310782ec250298d9cb60e2716acfad78d36bc4ed213a00bd8a893c9b1963595",
+    "vendor/unixnu-core/scripts/unixnu/test_kernel.py": "7bcf1c0eac5d640c101bee0ef07c69d777c0af327e939407c1c089be851f330e",
+    "vendor/unixnu-core/scripts/unixnu/test_udif.py": "e4289f0b93e2e913847c512a1c48fde7b7b0b304506d5ac69a47e6a205da9782",
+    "vendor/unixnu-core/scripts/unixnu/test_vendor_boot.py": "7f2f547560b3a89315b2e9d0167e27d8dd523ac9445311c1005e18c9983c579a",
+    "vendor/unixnu-core/scripts/unixnu/toolchain.py": "50850491f10eeef3166683141fc8698a7116a092a333043168925513845aae82",
+    "vendor/unixnu-core/scripts/unixnu/tree.py": "4d06a44b5f195e05335c10ce7a0e01cbf0da1b9f79f49dcafc3581978067e151",
+    "vendor/unixnu-core/scripts/unixnu/udif.py": "c3a2111c2188fb8a9bf0bfdf3675662520688233ba3bbf0ebf9ccb900de10e19",
+    "vendor/unixnu-core/scripts/unixnu/userdata.py": "29c301faa3c6c07bcf3dc0ddb990ecef323f88e32c44b414c3a07a142d2a8693",
+    "vendor/unixnu-core/scripts/unixnu/util.py": "824bef0a7422f34eb0dd3ec46dd6787c6a458ab92981f26d52c5f5a248aa653d",
+    "vendor/unixnu-core/scripts/unixnu/vendor_boot.py": "11e9cac117d46b7ad7b826395357a6d82713c2b65f3c1a23acf11f23f721500f"
+  }
+}
