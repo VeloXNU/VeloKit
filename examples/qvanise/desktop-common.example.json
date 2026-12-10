@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "baseline_id": "desktop-common",
-  "revision": 33,
-  "updated_at": "2026-12-06T16:56:12+08:00",
+  "revision": 45,
+  "updated_at": "2026-12-09T08:50:20+08:00",
   "description": "Public A-line desktop & peripheral baseline (origin 0x6bac0adc: kernel e2fc17fa + 6G desktop ADT + SpringBoard/backboardd/display open)",
   "layers": {
-    "firmware": "manifest:firmware/qcom-memsetup-066f4ab",
-    "kernel": "manifest:kernel/fix-smc-ufs-p1-44d9978",
-    "adt": "manifest:adt/qcom-memsetup-adt-highonly-d17b45c"
+    "firmware": "manifest:firmware/qcom-usblink-r35-83d5588",
+    "kernel": "manifest:kernel/audio-mic-fix-final",
+    "adt": "manifest:adt/audio-mic-fix-adt-v1"
   },
   "capabilities": {
     "uefi_reads_unixnu_toml": true,
@@ -29,7 +29,7 @@
     "kt_fixed_zones": "120",
     "-no_slto_panic": true,
     "smp": "1",
-    "vsync": "144",
+    "vsync": "120",
     "offline-legacy-unit-scale": "2",
     "gpu-addon": "1",
     "armcpu-spi-ipi": "1",
@@ -66,7 +66,6 @@
     "lite": "1",
     "fb-bgra": "1",
     "offline-mobile-graphics-client": "1",
-    "wallpaper-freeze": "1",
     "native-ufs-wait": "1",
     "battery": "1",
     "adsp": "3",
@@ -87,10 +86,21 @@
     "buttons": "1",
     "sensors": "1",
     "nt01-live-touch": "1",
-    "nt01-jetsam-floor-mb": "96"
+    "nt01-jetsam-floor-mb": "96",
+    "usblink": "debug",
+    "cam": "5",
+    "ca-triple-buffer": "1",
+    "cpufreq-cap": "3400",
+    "cpufreq-x4-turbo": "1",
+    "nt01-e-steal-p": "1",
+    "nt01-amx-cap": "1",
+    "nt01-gpu-pace-cap": "7000",
+    "nt01-p-no-steal-bg": "1",
+    "nt01-gpu-owbwa": "1",
+    "nt01-bg-heavy-interval-us": "8333"
   },
   "verified_evidence": {
-    "run_tag": "0x6ba69e03",
+    "run_tag": "0x6ba7519e",
     "verdict": "PASS",
     "markers": [
       "A.backboardd_uiw1",
@@ -106,6 +116,7 @@
       "A.pid1_release_ok",
       "A.pid1_selected",
       "A.pid1_svc",
+      "A.qul_fw_log",
       "A.sde_observed",
       "A.springboard_uiw1",
       "A.uefi_handoff",
@@ -113,92 +124,94 @@
       "A.ufs_probe",
       "A.usb_log_captured"
     ],
-    "plugbench_evidence_path": "artifacts/qvanise/0x6ba69e03/evidence.json",
-    "promoted_by_lane": "fix-smc-ufs-p1"
+    "plugbench_evidence_path": "artifacts/qvanise/0x6ba7519e/evidence.json",
+    "promoted_by_lane": "audio-mic-fix"
   },
   "release_manifests": {
     "firmware": {
       "schema_version": 1,
       "layer": "firmware",
-      "id": "qcom-memsetup-066f4ab",
-      "ref": "manifest:firmware/qcom-memsetup-066f4ab",
-      "created_at": "2026-12-06T08:26:03+08:00",
-      "source_commit": "066f4ab",
-      "builder": "ubuntu-clang20:qcom-memsetup",
+      "id": "qcom-usblink-r35-83d5588",
+      "ref": "manifest:firmware/qcom-usblink-r35-83d5588",
+      "created_at": "2026-12-07T13:03:47+08:00",
+      "source_commit": "83d5588f3c544ca32383620bbe7d4cbec7770f02",
+      "builder": "ubuntu-clang20:qcom-usblink-r35",
       "capabilities": {
         "uefi_reads_unixnu_toml": true,
         "uefi_high_mem_dxe": true
       },
       "blobs": {
         "DarwinBoot.efi": {
-          "sha256": "df5945ad2d25a428ebb116a24dab117fdb689c5de48d7adfe2bce4be93c72778",
+          "sha256": "f2043420fe46727d286b764e31e50fe0a2b5bbf090b33e5ca256b288a6ab37e0",
           "size": 39936
         },
         "FVMAIN_COMPACT.Fv.map": {
-          "sha256": "7657ff51cdfb89b1498816e3f80220eeb4d815816d974432aa60cbc99b4354d0",
+          "sha256": "2a5eb9abe4f6be304a0d9bc5bf0ed28e1eeb7e15b85f6ae38e1679803266eb07",
           "size": 8143
         },
         "Nt01ProbeBds.efi": {
-          "sha256": "c28efc3710238da4cebb02fd922c35458b51d4cfb66d7a22757ad182e39fa189",
-          "size": 48128
+          "sha256": "57975b1a0f1cfac2c289048e94ba8d630f5a8bdaab49707f33acd102645f59fa",
+          "size": 49152
         },
         "SILICIUM_UEFI.fd": {
-          "sha256": "07ba190557c8ffa41894df6dd5ca3a6db9a94338385fd5992332933e6d49c8da",
+          "sha256": "e42b28e58918e3653f75842665552cb28624965763cba8515f37feaadec781ad",
           "size": 3145728
         },
         "baseline-inputs.json": {
-          "sha256": "df2e63b25b1d563a4b16cc9fcd4bbc8303cc6963ed063da897ebd66910555ae1",
+          "sha256": "1fe50719cfa5620d428a891ca0db0214282aa0db606329b1a498cef8be44abe7",
           "size": 280
         }
       },
-      "notes": ""
+      "notes": "UEFI RAMCON QulSharedArena firmware.log at 0xD7EC0000 (rebased onto desktop-common rev 35)"
     },
     "kernel": {
       "schema_version": 1,
       "layer": "kernel",
-      "id": "fix-smc-ufs-p1-44d9978",
-      "ref": "manifest:kernel/fix-smc-ufs-p1-44d9978",
-      "created_at": "2026-12-06T15:27:44+08:00",
-      "source_commit": "44d9978919282e99fc86b04acafd8f28ea36f0b1",
-      "builder": "scripts/build-nt01-kernel.py --usb3 --wifi --stk-als",
+      "id": "audio-mic-fix-final",
+      "ref": "manifest:kernel/audio-mic-fix-final",
+      "created_at": "2026-12-09T08:35:37+08:00",
+      "source_commit": "e9d499b269a53a85ea8e79a946d4c0da5d61d59f",
+      "builder": "lane/audio-mic-fix + ShengAudio.driver",
       "capabilities": {
         "xnu_console_on_screen": false,
         "gmu_oas_bits": 32,
+        "uefi_reads_unixnu_toml": true,
+        "uefi_high_mem_dxe": true,
         "boot_args_compressed": true
       },
       "blobs": {
         "kernel.macho": {
-          "sha256": "b540e5c6a0f00d8e8c81448bc96a2955170e7bda08ec571259032372aa226ba1",
-          "size": 96911360
+          "sha256": "c831265edc6c61ddc4a9a4db838c6782271e7df9334b1111256059f6e3b5f5a0",
+          "size": 96927744
         },
         "kernel.macho.gpuaddon": {
-          "sha256": "bb363dbdc466620332fb0a0c6366e28ae9216f82585a84ff464c8201e043ac86",
-          "size": 29762224
+          "sha256": "36ac22587b454f8fde453c7a3677bb768652b2f7507e7e85a551be77dd5c2d0a",
+          "size": 17971040
         },
         "kernel.macho.initrd": {
           "sha256": "c4d901d4bf62a94d999f10d876b78cdbeec0297cced9c07fc879a17e682bbdb0",
           "size": 1691952
         },
         "kernel.macho.trustcache": {
-          "sha256": "f6ece5b62dd8f8927c8644bbe65643411b2c2987fbad66f167d7f18890ac03df",
-          "size": 89940
+          "sha256": "fb8468508c15f60acc3ccbd3b3a6578628f877ed7138cc41f03e56e28190a529",
+          "size": 90300
         },
         "kernel.macho.vroot": {
           "sha256": "e0787c6c86441714f090642594c97dee5b8bfb472278823bcde1cfa9a8a3b46b",
           "size": 1152
         }
       },
-      "notes": "TD-P1-08 unified SCM/WAITQ/CPU0-pin + TD-P1-09 QcomUfs stage-11 breadcrumbs/IRQ fix",
+      "notes": "audio-mic-fix final: clean AID2028 routing + PAC-safe AcousticID MG shim, audio=5",
       "xnu_commit": "bf02aa683253f67066588294ce520a2e7a96caab"
     },
     "adt": {
       "schema_version": 1,
       "layer": "adt",
-      "id": "qcom-memsetup-adt-highonly-d17b45c",
-      "ref": "manifest:adt/qcom-memsetup-adt-highonly-d17b45c",
-      "created_at": "2026-12-06T11:44:20+08:00",
-      "source_commit": "d17b45cf75f17725350035bf15395c677e27746d",
-      "builder": "stage-qcom-memsetup-adt.py --policy high-only",
+      "id": "audio-mic-fix-adt-v1",
+      "ref": "manifest:adt/audio-mic-fix-adt-v1",
+      "created_at": "2026-12-09T06:29:21+08:00",
+      "source_commit": "a5e9b617c28b82e3d0b5a08c25462c02a5ab6e3d",
+      "builder": "stage-nt01-audio-adt.py (J820AP root compatible)",
       "capabilities": {
         "xnu_window_bytes": 6442450944,
         "xnu_window_mib": 6144,
@@ -221,11 +234,11 @@
       },
       "blobs": {
         "kernel.macho.adt": {
-          "sha256": "b736dd4f62863b06705361013a5c4d2523c2460a6188a264ce2de2221d15575c",
-          "size": 34048
+          "sha256": "65576c7693a3700eceb459e626b1b45317a403b07a992fe11aaee18b03841835",
+          "size": 34280
         }
       },
-      "notes": "64-slot darwinboot-memory-outside with high-only (>4G) policy avoiding <4G initrd/ADSP overlap (14,214 MiB / 13.88 GiB)"
+      "notes": "Prepend J820AP to /device-tree/compatible for CoreAudio/MediaExperience routing"
     }
   },
   "release_vendor_sha256": {

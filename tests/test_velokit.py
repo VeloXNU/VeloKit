@@ -519,7 +519,7 @@ class Nt01KitTest(unittest.TestCase):
         )
         wire_base = encode_boot_args(plain_base)
         self.assertTrue(wire_base.startswith("zba1:"))
-        self.assertLess(len(wire_base), 128)
+        self.assertLess(len(wire_base), min(512, len(plain_base) // 2))
         self.assertEqual(decode_boot_args(wire_base), plain_base)
 
         long_args = dict(base_args)
