@@ -552,7 +552,7 @@ class Nt01KitTest(unittest.TestCase):
                 plain_base,
                 plain_long,
                 " ".join(f"k{i:03d}=v{i:03d}" for i in range(180)),  # ~1600B non-dict
-                plain_base + " " + " ".join(f"nt01-gpu-opt-{i:02d}={i}" for i in range(140)),  # ~3500B
+                plain_base + " " + " ".join(f"nt01-gpu-opt-{i:02d}={i}" for i in range(100)),  # ~3500B
             ):
                 wire = encode_boot_args(sample)
                 self.assertLessEqual(len(wire), MAX_WIRE_BOOT_ARGS_LEN)

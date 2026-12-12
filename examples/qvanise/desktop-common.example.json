@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "baseline_id": "desktop-common",
-  "revision": 45,
-  "updated_at": "2026-12-09T08:50:20+08:00",
+  "revision": 46,
+  "updated_at": "2026-12-12T15:04:06+08:00",
   "description": "Public A-line desktop & peripheral baseline (origin 0x6bac0adc: kernel e2fc17fa + 6G desktop ADT + SpringBoard/backboardd/display open)",
   "layers": {
     "firmware": "manifest:firmware/qcom-usblink-r35-83d5588",
-    "kernel": "manifest:kernel/audio-mic-fix-final",
-    "adt": "manifest:adt/audio-mic-fix-adt-v1"
+    "kernel": "manifest:kernel/ipados-2721-16k-v52b-gmu-preempt",
+    "adt": "manifest:adt/ipados-2721-16k-adt-v1"
   },
   "capabilities": {
     "uefi_reads_unixnu_toml": true,
@@ -88,19 +88,30 @@
     "nt01-live-touch": "1",
     "nt01-jetsam-floor-mb": "96",
     "usblink": "debug",
-    "cam": "5",
+    "cam": "0",
     "ca-triple-buffer": "1",
     "cpufreq-cap": "3400",
     "cpufreq-x4-turbo": "1",
-    "nt01-e-steal-p": "1",
+    "nt01-e-steal-p": "0",
     "nt01-amx-cap": "1",
     "nt01-gpu-pace-cap": "7000",
-    "nt01-p-no-steal-bg": "1",
+    "nt01-p-no-steal-bg": "0",
     "nt01-gpu-owbwa": "1",
-    "nt01-bg-heavy-interval-us": "8333"
+    "nt01-bg-heavy-interval-us": "0",
+    "nt01-bg-burst-hold-ms": "0",
+    "enable-jobs": "com.apple.siriactionsd,com.apple.email.maild",
+    "disable-jobs": "com.apple.cameracaptured,com.apple.imagent",
+    "nt01-prime-mask": "0x80",
+    "nt01-big-mask": "0x1c",
+    "nt01-mid-mask": "0x60",
+    "validation_disables": "0x35dec",
+    "qcom-ufs-ra-mib": "0",
+    "nt01-sb-prime": "0",
+    "nt01-preheat-min": "32768",
+    "nt01-gpu-pace": "0"
   },
   "verified_evidence": {
-    "run_tag": "0x6ba7519e",
+    "run_tag": "0x6ba66d91",
     "verdict": "PASS",
     "markers": [
       "A.backboardd_uiw1",
@@ -124,8 +135,8 @@
       "A.ufs_probe",
       "A.usb_log_captured"
     ],
-    "plugbench_evidence_path": "artifacts/qvanise/0x6ba7519e/evidence.json",
-    "promoted_by_lane": "audio-mic-fix"
+    "plugbench_evidence_path": "artifacts/qvanise/0x6ba66d91/evidence.json",
+    "promoted_by_lane": "ipados-2721-16k"
   },
   "release_manifests": {
     "firmware": {
@@ -167,11 +178,11 @@
     "kernel": {
       "schema_version": 1,
       "layer": "kernel",
-      "id": "audio-mic-fix-final",
-      "ref": "manifest:kernel/audio-mic-fix-final",
-      "created_at": "2026-12-09T08:35:37+08:00",
-      "source_commit": "e9d499b269a53a85ea8e79a946d4c0da5d61d59f",
-      "builder": "lane/audio-mic-fix + ShengAudio.driver",
+      "id": "ipados-2721-16k-v52b-gmu-preempt",
+      "ref": "manifest:kernel/ipados-2721-16k-v52b-gmu-preempt",
+      "created_at": "2026-12-12T14:17:42+08:00",
+      "source_commit": "4a0d516",
+      "builder": "manual-ingest",
       "capabilities": {
         "xnu_console_on_screen": false,
         "gmu_oas_bits": 32,
@@ -181,37 +192,37 @@
       },
       "blobs": {
         "kernel.macho": {
-          "sha256": "c831265edc6c61ddc4a9a4db838c6782271e7df9334b1111256059f6e3b5f5a0",
-          "size": 96927744
+          "sha256": "66ad1a5967a101bc0e59f427c47aa9697e0c702ad2bcd7f35b4d3e1835523513",
+          "size": 97337344
         },
         "kernel.macho.gpuaddon": {
-          "sha256": "36ac22587b454f8fde453c7a3677bb768652b2f7507e7e85a551be77dd5c2d0a",
-          "size": 17971040
+          "sha256": "9433a16bc66a842535f889dd2b7fd269f43f30e2c95fccabf45f932d7e4b441c",
+          "size": 21561376
         },
         "kernel.macho.initrd": {
-          "sha256": "c4d901d4bf62a94d999f10d876b78cdbeec0297cced9c07fc879a17e682bbdb0",
-          "size": 1691952
+          "sha256": "10c4202e87313787a5d338bbd7793f39e246587b1ebbf61a59fa3a9e479275f1",
+          "size": 1806576
         },
         "kernel.macho.trustcache": {
-          "sha256": "fb8468508c15f60acc3ccbd3b3a6578628f877ed7138cc41f03e56e28190a529",
-          "size": 90300
+          "sha256": "c61f5488ae22ea9921402f71d6e9e0dd84f1567b5163b05d266ed8cb26b03c02",
+          "size": 92400
         },
         "kernel.macho.vroot": {
-          "sha256": "e0787c6c86441714f090642594c97dee5b8bfb472278823bcde1cfa9a8a3b46b",
+          "sha256": "5fca6de6eb2a196c98ecd53d96d2450a53af2261fcd9c63e96c27d22bc5066cb",
           "size": 1152
         }
       },
-      "notes": "audio-mic-fix final: clean AID2028 routing + PAC-safe AcousticID MG shim, audio=5",
+      "notes": "Pillar 2: 4a0d516 (HFI_FEATURE_PREEMPTION 0x40b fid=2 4-RB + ctxq GMU VA 0x64000000 + per-RB HOST2GMU doorbell 1<<(2+rbIdx)) + M2A 27042b6 (v51-descprefetch)",
       "xnu_commit": "bf02aa683253f67066588294ce520a2e7a96caab"
     },
     "adt": {
       "schema_version": 1,
       "layer": "adt",
-      "id": "audio-mic-fix-adt-v1",
-      "ref": "manifest:adt/audio-mic-fix-adt-v1",
-      "created_at": "2026-12-09T06:29:21+08:00",
-      "source_commit": "a5e9b617c28b82e3d0b5a08c25462c02a5ab6e3d",
-      "builder": "stage-nt01-audio-adt.py (J820AP root compatible)",
+      "id": "ipados-2721-16k-adt-v1",
+      "ref": "manifest:adt/ipados-2721-16k-adt-v1",
+      "created_at": "2026-12-11T10:38:44+08:00",
+      "source_commit": "e411dd5d832e26ba9d7c790ddcf4dbd3f0778cfa",
+      "builder": "retarget-root-matching-24B156",
       "capabilities": {
         "xnu_window_bytes": 6442450944,
         "xnu_window_mib": 6144,
@@ -234,11 +245,11 @@
       },
       "blobs": {
         "kernel.macho.adt": {
-          "sha256": "65576c7693a3700eceb459e626b1b45317a403b07a992fe11aaee18b03841835",
+          "sha256": "5264bba8976f7b1e28fe986be717d0d41e2cb04d73cfc2eb7035429b47ee5193",
           "size": 34280
         }
       },
-      "notes": "Prepend J820AP to /device-tree/compatible for CoreAudio/MediaExperience routing"
+      "notes": "Clone audio-mic-fix-adt-v1 with /chosen/root-matching OS UUID updated to 24B156 (B2699B82-5727-43D2-A1F3-B1E5FF359056)"
     }
   },
   "release_vendor_sha256": {
